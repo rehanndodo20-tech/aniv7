@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2nd Anniversary 💖</title>
+
+<style>
+body {
+    margin:0;
+    font-family:'Courier New', monospace;
+    text-align:center;
+    background: linear-gradient(-45deg,#ff9a9e,#fad0c4,#ffdde1,#ff758c);
+    background-size:400% 400%;
+    animation:gradient 10s ease infinite;
+    overflow:hidden;
+}
+
+@keyframes gradient {
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+}
+
+#loading {
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    font-size:18px;
+    flex-direction:column;
+}
+
+#main {
+    display:none;
+    padding:20px;
+    color:white;
+}
+
+.letter {
+    background:white;
+    color:#ff4b6e;
+    padding:20px;
+    border-radius:20px;
+    max-width:350px;
+    margin:auto;
+    box-shadow:0 0 20px rgba(0,0,0,0.2);
+}
+
+button {
+    padding:10px 20px;
+    border:none;
+    border-radius:20px;
+    margin:10px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+#yesBtn { background:#ff4b6e; color:white; }
+#noBtn { background:white; color:#ff4b6e; position:absolute; }
+
+canvas {
+    position:fixed;
+    top:0;
+    left:0;
+    pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+
+<div id="loading">
+    <div id="loadingText"></div>
+</div>
+
+<div id="main">
+    <h2>Happy 2nd Anniversary 💕</h2>
+    <h3>Winda Claudia Febrianti</h3>
+    <p id="days"></p>
+
+    <div class="letter" id="letterText"></div>
+
+    <h3 style="margin-top:25px;">Kamu masih mau sama aku terus kan? 💖</h3>
+    <button id="yesBtn" onclick="yesAnswer()">YES 💕</button>
+    <button id="noBtn" onmouseover="moveNo()">NO 😝</button>
+
+    <h3 id="ending"></h3>
+</div>
+
+<canvas id="confetti"></canvas>
+
+<audio id="sound">
+    <source src="https://www.soundjay.com/buttons/sounds/button-3.mp3">
+</audio>
+
+<script>
+/* HITUNG TOTAL HARI */
+const startDate = new Date("2024-10-25T00:00:00");
+const today = new Date();
+const diffTime = today.getTime() - startDate.getTime();
+const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+
+document.getElementById("days").innerHTML =
+"Kita sudah bersama selama <b>" + diffDays + " hari</b> ❤️";
+
+/* LOADING */
+let loadingMessages = [
+"Initializing love system...",
+"Loading memories...",
+"Connecting to love server..."
+];
+
+let i=0;
+function loadingAnim(){
+    if(i < loadingMessages.length){
+        document.getElementById("loadingText").innerHTML = loadingMessages[i];
+        i++;
+        setTimeout(loadingAnim,1500);
+    } else {
+        document.getElementById("loading").style.display="none";
+        document.getElementById("main").style.display="block";
+        typeLetter();
+    }
+}
+loadingAnim();
+
+/* TYPING LETTER */
+const message = "Makasih ya sayangkuu udah mau sama aku terus. Aku bener bener bersyukur banget bisa sama kamu sayang. Selain kamu cantik dan gemesi, hampir semua sumber kebahagiaan aku dari kamu dehh. Kamu my happiness ❤️";
+
+let j=0;
+function typeLetter(){
+    if(j < message.length){
+        document.getElementById("letterText").innerHTML += message.charAt(j);
+        j++;
+        setTimeout(typeLetter,40);
+    }
+}
+
+/* YES ANSWER */
+function yesAnswer(){
+    document.getElementById("ending").innerHTML =
+    "Program selesai, tapi cintaku tidak akan pernah selesai ❤️";
+    startConfetti();
+    document.getElementById("sound").play();
+}
+
+/* NO BUTTON KABUR */
+function moveNo(){
+    const btn = document.getElementById("noBtn");
+    btn.style.top = Math.random()*70 + "%";
+    btn.style.left = Math.random()*70 + "%";
+}
+
+/* CONFETTI */
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let pieces=[];
+
+function startConfetti(){
+    for(let i=0;i<120;i++){
+        pieces.push({
+            x:Math.random()*canvas.width,
+            y:Math.random()*canvas.height,
+            r:Math.random()*6+4
+        });
+    }
+    drawConfetti();
+}
+
+function drawConfetti(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle="white";
+    pieces.forEach(p=>{
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        ctx.fill();
+        p.y+=3;
+        if(p.y>canvas.height) p.y=0;
+    });
+    requestAnimationFrame(drawConfetti);
+}
+</script>
+
+</body>
+</html>
